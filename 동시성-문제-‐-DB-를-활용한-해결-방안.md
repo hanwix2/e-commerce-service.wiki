@@ -45,6 +45,53 @@
 
 ## 📍동시성 문제 해결 방안
 
+### 낙관적 락(Optimistic Lock) 적용
+동시성 문제를 DB 관점에서 해결할 수 있는 방안으로 공통적으로 application 단에서 적용할 수 있는 **낙관적 락(Optimistic Lock)** 기법을 적용하였다.  
+낙관적 락을 사용한 가장 큰 이유는 DB 에 부하를 적게 주기 위함이다. Application Server 대비 쓰기용 RDBS 는 Scale Out 이 불가능하다. SPOF(Single Point of Failure) 의 위험이 가장 큰 지점이 DB 이기 때문에 DB 가 락을 가짐으로서 야기되는 성능 저하를 최소화하기 위해 비관적 락(Pessimistic Lock)을 사용하지 않았다.  
+특히 현재 주문/결제의 경우 하나의 트랜잭션 내에서 동작이 복잡하기 때문에 락을 오래동안 유지할 경우 데드락(Deadlock) 상황이 발생할 가능성도 존재한다.  
+
+낙관적 락을 사용할 경우 update 쿼리 시 충돌이 발생할 가능성도 무시할 수 없다. 따라서 충돌이 발생했을 때 재시도 또는 롤백 처리를 해야한다.  
+그리고 다행히 현재 프로젝트의 API 는 모두 내부적으로 단일 트랜잭션으로 모든 로직이 동작하고 있어 롤백에 대한 염려는 `@Transaction` 이 잘 적용되었다면 문제가 없을 것이다.  
+
+<br>
+
+## 📍적용
+
+### Optimistic Lock
+Spring Data(JPA) 를 사용하면 `@Version` 어노테이션으로 Optimistic Lock 을 손쉽게 구현할 수 있다.  
+해당 어노테이션이 존재한다면, 동일 데이터에 대해 여러 트랜잭션이 동시 수정 시 버전이 동일하지 않을 때 예외(`ObjectOptimisticLockingFailureException`)를 발생시킨다.  
+```kotlin
+@Version
+var version: Long = 1
+```
+`@Version` 어노테이션이 붙은 version 필드를 User, Coupon, Product 엔티티에 추가하였다.  
+([ERD 참고](https://github.com/hanwix2/e-comerce-service/blob/main/docs/erd.md))  
+- User: 사용자가 보유한 포인트 값을 포함
+- Coupon: 발급 가능 수량 값을 포함
+- Product: 상품 재고 수량 값을 포함
+
+### 재시도 전략
+Spring 에서 지원하는 `@Retryable` 어노테이션을 활용해 충돌 발생 시 재시도를 처리하도록 하였다.  
+`@Retryable`는 트랜잭션과 동일한 지점에 적용하였는데, 데이터 검증을 다시 시도하여 동일한 트랜잭션 내에서 로직이 원자적으로 동작하고 데이터의 무결성을 높이기 위함이다.
+
+재시도는 최대 5회로 적용하였다.  
+잦은 동시 요청으로 인한 충돌 가능성으로 최소 2~3회 이상의 재시도 횟수 적용과, 재시도를 너무 많이 시도할 시 발생하는 API 응답 지연을 방지하기 위한 횟수라고 판단하였다.  
+그리고 재시도 시 별도의 delay 적용은 불필요하다고 판단하여 `backoff` 옵션은 제외하였다.
+```kotlin
+@Transactional
+@Retryable(
+    value = [ObjectOptimisticLockingFailureException::class],
+    maxAttempts = 5
+)
+```
+
+<br>
+
+위의 적용한 작업은 [이 PR](https://github.com/hanwix2/e-comerce-service/pull/8) 에서 확인 가능하다.
+
 <br>
 
 ## 📍정리
+Optimistic Lock 과 재시도 전략 추가로 포인트 충전, 쿠폰 발급, 주문/결제 시에 발생할 수 있는 동시성 문제를 해결할 수 있었다.  
+성능적인 측면은 아직까진 문제를 발견하진 못했는데 추후 대규모 트래픽을 발생시켜 성능을 분석하는 단계에서 확인을 해볼 예정이다.  
+만약 사용자와 트래픽이 증가했을 땐 현재 적용한 방법으로는 동시성 제어에 성능적 한계가 존재한다. 그땐 Redis 등을 활용한 분산 락과 Kafka 등 비동기 메시징 방식을 적용하는 것을 검토해야 할 것이다.
