@@ -48,7 +48,7 @@
 
 ### 낙관적 락(Optimistic Lock) 적용
 동시성 문제를 DB 관점에서 해결할 수 있는 방안으로 공통적으로 application 단에서 적용할 수 있는 **낙관적 락(Optimistic Lock)** 기법을 적용하였다.  
-낙관적 락을 사용한 가장 큰 이유는 DB 에 부하를 적게 주기 위함이다. Application Server 대비 쓰기용 RDBS 는 Scale Out 이 불가능하다. SPOF(Single Point of Failure) 의 위험이 가장 큰 지점이 DB 이기 때문에 DB 가 락을 가짐으로서 야기되는 성능 저하를 최소화하기 위해 비관적 락(Pessimistic Lock)을 사용하지 않았다.  
+낙관적 락을 사용한 가장 큰 이유는 DB 에 부하를 적게 주기 위함이다. Application Server 대비 쓰기용 RDS 는 Scale Out 이 불가능하다. SPOF(Single Point of Failure) 의 위험이 가장 큰 지점이 DB 이기 때문에 DB 가 락을 가짐으로서 야기되는 성능 저하를 최소화하기 위해 비관적 락(Pessimistic Lock)을 사용하지 않았다.  
 특히 현재 주문/결제의 경우 하나의 트랜잭션 내에서 동작이 복잡하기 때문에 락을 오래동안 유지할 경우 데드락(Deadlock) 상황이 발생할 가능성도 존재한다.  
 
 낙관적 락을 사용할 경우 update 쿼리 시 충돌이 발생할 가능성도 무시할 수 없다. 따라서 충돌이 발생했을 때 재시도 또는 롤백 처리를 해야한다.  
