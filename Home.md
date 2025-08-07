@@ -1,1 +1,2 @@
 - [성능 저하 예상 쿼리 분석](https://github.com/hanwix2/e-comerce-service/wiki/%EC%84%B1%EB%8A%A5-%EC%A0%80%ED%95%98-%EC%98%88%EC%83%81-%EC%BF%BC%EB%A6%AC-%EB%B6%84%EC%84%9D)
+- [동시성 문제 - DB 를 활용한 해결 방안](https://github.com/hanwix2/e-comerce-service/wiki/%EC%84%B1%EB%8A%A5-%EC%A0%80%ED%95%98-%EC%98%88%EC%83%81-%EC%BF%BC%EB%A6%AC-%EB%B6%84%EC%84%9D)
