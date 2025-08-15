@@ -1,2 +1,3 @@
+- [Redis 캐싱 적용 전 후 비교 분석 보고서](https://github.com/hanwix2/e-commerce-service/wiki/Redis-%EC%BA%90%EC%8B%B1-%EC%A0%81%EC%9A%A9-%EC%A0%84-%ED%9B%84-%EB%B9%84%EA%B5%90-%EB%B6%84%EC%84%9D-%EB%B3%B4%EA%B3%A0%EC%84%9C)
 - [성능 저하 예상 쿼리 분석](https://github.com/hanwix2/e-comerce-service/wiki/%EC%84%B1%EB%8A%A5-%EC%A0%80%ED%95%98-%EC%98%88%EC%83%81-%EC%BF%BC%EB%A6%AC-%EB%B6%84%EC%84%9D)
 - [동시성 문제 - DB 를 활용한 해결 방안](https://github.com/hanwix2/e-comerce-service/wiki/%EB%8F%99%EC%8B%9C%EC%84%B1-%EB%AC%B8%EC%A0%9C-%E2%80%90-DB-%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%ED%95%B4%EA%B2%B0-%EB%B0%A9%EC%95%88)
