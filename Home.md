@@ -6,3 +6,5 @@
 1. [분산 환경에서의 트랜잭션 처리방안](https://github.com/hanwix2/e-commerce-service/wiki/%EB%B6%84%EC%82%B0-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%B2%98%EB%A6%AC%EB%B0%A9%EC%95%88)
 1. [Kafka 개념 학습 문서](https://github.com/hanwix2/e-commerce-service/wiki/Kafka-%EA%B0%9C%EB%85%90-%ED%95%99%EC%8A%B5-%EB%AC%B8%EC%84%9C)
 1. [Kafka 를 이용한 선착순 쿠폰 발급 개선](https://github.com/hanwix2/e-commerce-service/wiki/Kafka-%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EC%84%A0%EC%B0%A9%EC%88%9C-%EC%BF%A0%ED%8F%B0-%EB%B0%9C%EA%B8%89-%EA%B0%9C%EC%84%A0)
+1. [부하테스트 및 개선 방안](https://github.com/hanwix2/e-commerce-service/wiki/%EB%B6%80%ED%95%98%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-%EA%B0%9C%EC%84%A0-%EB%B0%A9%EC%95%88)
+1. [가상 장애 대응 시나리오 문서](https://github.com/hanwix2/e-commerce-service/wiki/%EC%9E%A5%EC%95%A0-%EB%8C%80%EC%9D%91-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EB%AC%B8%EC%84%9C)
